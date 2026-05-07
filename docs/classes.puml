@@ -1,0 +1,37 @@
+@startuml
+class Cinema {
+    + id: int
+    + nome: str
+    + cidade: str
+    + estado: str
+    + endereco: str
+    + capacidade: int
+}
+
+class Filme {
+    + id: int
+    + titulo: str
+    + duracao: int
+    + genero: str
+    + diretor: str
+    + elenco: str
+}
+
+class Sessao {
+    + id: int
+    + cinema_id: int
+    + filme_id: int
+    + data: str
+    + horario: str
+}
+
+class RegistroPublico {
+    + id: int
+    + sessao_id: int
+    + quantidade: int
+}
+
+Cinema "1" -- "0..*" Sessao : realiza
+Filme "1" -- "0..*" Sessao : exibido em
+Sessao "1" -- "0..*" RegistroPublico : possui
+@enduml

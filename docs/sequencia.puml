@@ -1,0 +1,23 @@
+@startuml
+actor Funcionario
+participant CinemaView
+participant RegistroController
+participant RegistroService
+participant RegistroRepository
+
+Funcionario -> CinemaView: solicita_registro_publico()
+CinemaView -> RegistroController: request_registrar(sessao_id, quantidade)
+RegistroController -> RegistroService: registrar_publico(sessao_id, quantidade)
+RegistroService -> RegistroRepository: salvar(registro)
+RegistroRepository --> RegistroService: ok
+
+alt Registro salvo com sucesso
+    RegistroService --> RegistroController: ok
+    RegistroController --> CinemaView: {"mensagem": "Público registrado com sucesso!"}
+    CinemaView --> Funcionario: exibe mensagem
+else Público excede capacidade do cinema
+    RegistroService --> RegistroController: ValueError
+    RegistroController --> CinemaView: {"erro": "Público excede a capacidade..."}
+    CinemaView --> Funcionario: exibe erro
+end
+@enduml
